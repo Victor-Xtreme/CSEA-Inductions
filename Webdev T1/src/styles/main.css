@@ -263,3 +263,163 @@ footer {
     flex-direction: column;
   }
 }
+
+
+/* Image queue */
+
+[hidden] {
+  display: none !important;
+}
+
+.queue-section {
+  margin-top: 30px;
+}
+
+.queue-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.queue-heading h2 {
+  margin: 0 0 5px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 20px;
+}
+
+.queue-heading p {
+  margin: 0;
+  color: #71717a;
+  font-size: 12px;
+}
+
+.clear-button {
+  border: 1px solid #3f3f46;
+  border-radius: 8px;
+  background: transparent;
+  color: #d4d4d8;
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.clear-button:hover {
+  border-color: #fb7185;
+  color: #fb7185;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.image-card {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  background: #111113;
+}
+
+.image-card-preview {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  overflow: hidden;
+  background: #18181b;
+}
+
+.image-card-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  color: #71717a;
+  font-size: 12px;
+}
+
+.image-card-content {
+  padding: 13px;
+}
+
+.image-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.image-card-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.image-status {
+  flex-shrink: 0;
+  border-radius: 20px;
+  padding: 4px 7px;
+  background: #27272a;
+  color: #d4d4d8;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.image-status.ready {
+  background: #365314;
+  color: #d9f99d;
+}
+
+.image-status.error {
+  background: #4c0519;
+  color: #fecdd3;
+}
+
+.image-card-details {
+  margin: 9px 0;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.image-card-error {
+  margin: 10px 0;
+  color: #fda4af;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.image-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #27272a;
+}
+
+.metadata-placeholder {
+  color: #71717a;
+  font-size: 10px;
+}
+
+.remove-file {
+  border: 0;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.remove-file:hover {
+  color: #fb7185;
+}
+
+@media (max-width: 600px) {
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+}

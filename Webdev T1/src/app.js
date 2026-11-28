@@ -1,4 +1,8 @@
 
+import { ImageQueue } from "./components/image-queue.js";
+import { createImageCard } from "./components/image-card.js";
+import { inspectMetadata } from "./processors/metadata-inspector.js";
+
 export function initializeApp() {
   const app = document.querySelector("#app");
 
@@ -9,7 +13,9 @@ export function initializeApp() {
           <div class="brand-icon">✦</div>
           <span>CleanFrame</span>
         </div>
-        <span class="privacy-label">● Processing stays on your device</span>
+        <span class="privacy-label">
+          ● Processing stays on your device
+        </span>
       </header>
 
       <section class="hero">
@@ -23,35 +29,56 @@ export function initializeApp() {
 
       <section class="workspace">
         <nav class="tabs" aria-label="Processing mode">
-          <button class="tab active" data-mode="images">Images</button>
-          <button class="tab" data-mode="zip">ZIP archive</button>
+          <button class="tab active" data-mode="images">
+            Images
+          </button>
+          <button class="tab" data-mode="zip">
+            ZIP archive
+          </button>
         </nav>
 
-        <div class="upload-panel">
-          <input
-            id="file-input"
-            type="file"
-            accept="image/*,.zip"
-            multiple
-            hidden
-          />
+        <div id="images-panel">
+          <div class="upload-panel">
+            <input
+              id="file-input"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+              multiple
+              hidden
+            />
 
-          <div id="dropzone" class="dropzone" tabindex="0" role="button">
-            <div class="upload-icon">↑</div>
-            <h2>Drop your files here</h2>
-            <p>or <span>browse files</span> from your device</p>
-            <small id="file-hint">Select one or more images</small>
+            <div id="dropzone" class="dropzone"
+              tabindex="0" role="button"
+              aria-label="Choose or drop images">
+
+              <div class="upload-icon">↑</div>
+              <h2>Drop your images here</h2>
+              <p>or <span>browse files</span> from your device</p>
+              <small>JPEG, PNG, WebP and GIF · Maximum 50 MB each</small>
+            </div>
           </div>
 
-          <div id="file-list" class="file-list"></div>
+          <section class="queue-section">
+            <div class="queue-heading">
+              <div>
+                <h2>Your images</h2>
+                <p id="queue-count">No images selected</p>
+              </div>
+
+              <button id="clear-queue" class="clear-button"
+                type="button" hidden>
+                Clear all
+              </button>
+            </div>
+
+            <div id="image-list" class="image-grid"></div>
+          </section>
         </div>
 
-        <div class="options-panel">
-          <div>
-            <h3>Processing options</h3>
-            <p>These controls will be available once files are selected.</p>
+        <div id="zip-panel" hidden>
+          <div class="upload-panel">
+            <p>ZIP archive processing will be implemented in a later phase.</p>
           </div>
-          <span class="coming-soon">COMING NEXT</span>
         </div>
       </section>
 
@@ -61,73 +88,66 @@ export function initializeApp() {
     </main>
   `;
 
-  let mode = "images";
-  let selectedFiles = [];
-
   const input = app.querySelector("#file-input");
   const dropzone = app.querySelector("#dropzone");
-  const fileList = app.querySelector("#file-list");
-  const hint = app.querySelector("#file-hint");
+  const imageList = app.querySelector("#image-list");
+  const countLabel = app.querySelector("#queue-count");
+  const clearButton = app.querySelector("#clear-queue");
 
-  function openPicker() {
+  const imagesPanel = app.querySelector("#images-panel");
+  const zipPanel = app.querySelector("#zip-panel");
+
+  function renderQueue(items) {
+    imageList.replaceChildren();
+
+    for (const item of items) {
+      imageList.append(
+        createImageCard(item, (id) => queue.remove(id))
+      );
+    }
+
+    const count = items.length;
+
+    countLabel.textContent = count === 0
+      ? "No images selected"
+      : `${count} image${count === 1 ? "" : "s"} selected`;
+
+    clearButton.hidden = count === 0;
+  }
+
+  const queue = new ImageQueue({
+    onChange: renderQueue,
+
+    onReady: async (item) => {
+      item.metadataStatus = "inspecting";
+      queue.notify();
+      item.metadata = await inspectMetadata(item.file);
+      item.metadataStatus = "inspected";
+      queue.notify();
+    },
+  });
+
+  async function handleFiles(files) {
+    try {
+      await queue.addFiles(files);
+    } catch (error) {
+      window.alert(error.message);
+    }
+  }
+
+  dropzone.addEventListener("click", () => {
     input.click();
-  }
-
-  function renderFiles() {
-    fileList.replaceChildren();
-
-    selectedFiles.forEach((file, index) => {
-      const item = document.createElement("div");
-      item.className = "file-item";
-
-      const details = document.createElement("div");
-      details.className = "file-details";
-
-      const name = document.createElement("strong");
-      name.textContent = file.name;
-
-      const size = document.createElement("small");
-      size.textContent = `${(file.size / 1024).toFixed(1)} KB`;
-
-      details.append(name, size);
-
-      const remove = document.createElement("button");
-      remove.className = "remove-file";
-      remove.textContent = "Remove";
-      remove.addEventListener("click", () => {
-        selectedFiles.splice(index, 1);
-        renderFiles();
-      });
-
-      item.append(details, remove);
-      fileList.append(item);
-    });
-  }
-
-  function addFiles(files) {
-    const accepted = [...files].filter((file) => {
-      if (mode === "zip") {
-        return file.name.toLowerCase().endsWith(".zip");
-      }
-
-      return file.type.startsWith("image/");
-    });
-
-    selectedFiles = [...selectedFiles, ...accepted];
-    renderFiles();
-  }
-
-  dropzone.addEventListener("click", openPicker);
+  });
 
   dropzone.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      openPicker();
+      input.click();
     }
   });
 
-  input.addEventListener("change", () => {
-    addFiles(input.files);
+  input.addEventListener("change", async () => {
+    await handleFiles(input.files);
     input.value = "";
   });
 
@@ -140,28 +160,29 @@ export function initializeApp() {
     dropzone.classList.remove("dragging");
   });
 
-  dropzone.addEventListener("drop", (event) => {
+  dropzone.addEventListener("drop", async (event) => {
     event.preventDefault();
     dropzone.classList.remove("dragging");
-    addFiles(event.dataTransfer.files);
+    await handleFiles(event.dataTransfer.files);
+  });
+
+  clearButton.addEventListener("click", () => {
+    queue.clear();
   });
 
   app.querySelectorAll(".tab").forEach((tab) => {
     tab.addEventListener("click", () => {
-      mode = tab.dataset.mode;
-      selectedFiles = [];
+      const mode = tab.dataset.mode;
 
       app.querySelectorAll(".tab").forEach((button) => {
         button.classList.toggle("active", button === tab);
       });
 
-      input.multiple = mode === "images";
-      input.accept = mode === "zip" ? ".zip" : "image/*";
-      hint.textContent = mode === "zip"
-        ? "Select one ZIP archive"
-        : "Select one or more images";
-
-      renderFiles();
+      imagesPanel.hidden = mode !== "images";
+      zipPanel.hidden = mode !== "zip";
     });
   });
+
+  // Release previews if the app is explicitly torn down.
+  return () => queue.destroy();
 }
