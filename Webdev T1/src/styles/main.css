@@ -1,8 +1,6 @@
 
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 :root {
-  font-family: "DM Sans", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #f4f4f5;
   background: #09090b;
   font-synthesis: none;
@@ -23,6 +21,11 @@ button {
   cursor: pointer;
 }
 
+:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 3px;
+}
+
 .app-shell {
   width: min(900px, calc(100% - 40px));
   margin: auto;
@@ -40,7 +43,7 @@ button {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 19px;
   font-weight: 700;
 }
@@ -73,7 +76,7 @@ button {
 }
 
 h1 {
-  font: 600 clamp(42px, 7vw, 65px)/1.08 "Space Grotesk", sans-serif;
+  font: 600 clamp(42px, 7vw, 65px)/1.08 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   letter-spacing: -3px;
   margin: 18px 0;
 }
@@ -285,13 +288,20 @@ footer {
 
 .queue-heading h2 {
   margin: 0 0 5px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 20px;
 }
 
 .queue-heading p {
   margin: 0;
   color: #71717a;
+  font-size: 12px;
+}
+
+#batch-status {
+  min-height: 0;
+  margin: 0 0 10px;
+  color: #a1a1aa;
   font-size: 12px;
 }
 
@@ -391,6 +401,77 @@ footer {
   color: #fda4af;
   font-size: 12px;
   line-height: 1.5;
+}
+
+.crop-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quality-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quality-control input {
+  width: min(180px, 55vw);
+  accent-color: #a3e635;
+}
+
+.quality-control output {
+  min-width: 3.5em;
+  color: #d4d4d8;
+}
+
+.crop-dialog {
+  width: min(900px, calc(100% - 28px));
+  max-width: 900px;
+  border: 1px solid #3f3f46;
+  border-radius: 14px;
+  padding: 20px;
+  color: #f4f4f5;
+  background: #111113;
+}
+
+.crop-dialog::backdrop {
+  background: #000b;
+}
+
+.crop-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.crop-dialog > p {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.crop-stage {
+  overflow: hidden;
+  min-height: 220px;
+  border-radius: 8px;
+  background: #18181b;
+}
+
+.crop-stage > img {
+  display: none;
+}
+
+.crop-stage cropper-canvas {
+  width: 100%;
+  height: min(60vh, 600px);
+}
+
+.crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .image-card-footer {

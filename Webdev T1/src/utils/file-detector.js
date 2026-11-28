@@ -64,6 +64,29 @@ export function detectImageFormat(input) {
   return null;
 }
 
+/** Detect recognized but currently unsupported image/container formats. */
+export function detectUnsupportedImageFormat(input) {
+  const bytes = toBytes(input);
+  const header = bytes.subarray(0, Math.min(bytes.length, 512));
+  let text;
+  if (header[0] === 0xff && header[1] === 0xfe) text = new TextDecoder("utf-16le").decode(header.subarray(2));
+  else if (header[0] === 0xfe && header[1] === 0xff) text = new TextDecoder("utf-16be").decode(header.subarray(2));
+  else text = new TextDecoder("utf-8").decode(header);
+  text = text.replace(/^\uFEFF/, "").trimStart();
+  if ((bytes[0] === 0x49 && bytes[1] === 0x49 && bytes[2] === 0x2a && bytes[3] === 0) ||
+      (bytes[0] === 0x4d && bytes[1] === 0x4d && bytes[2] === 0 && bytes[3] === 0x2a)) return "tiff";
+  if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(4, 8)) === "ftyp") {
+    const brands = String.fromCharCode(...bytes.subarray(8, Math.min(bytes.length, 32)));
+    if (/avif|avis/.test(brands)) return "avif";
+    if (/heic|heix|hevc|hevx|mif1|msf1/.test(brands)) return "heic";
+  }
+  // SVG can be preceded by an XML declaration, comments, or a DOCTYPE. Search
+  // the short decoded header for the root tag so such files aren't presented
+  // as ordinary non-image documents and silently overlooked.
+  if (/<svg(?:\s|>)/i.test(text)) return "svg";
+  return null;
+}
+
 export async function detectFileFormat(file) {
   if (!(file instanceof Blob)) {
     throw new TypeError("Expected a File or Blob.");

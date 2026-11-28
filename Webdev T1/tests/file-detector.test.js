@@ -1,6 +1,6 @@
 
 import { describe, it, expect } from "vitest";
-import { detectImageFormat } from "../src/utils/file-detector.js";
+import { detectImageFormat, detectUnsupportedImageFormat } from "../src/utils/file-detector.js";
 
 describe("detectImageFormat", () => {
   it("detects JPEG", () => {
@@ -33,5 +33,12 @@ describe("detectImageFormat", () => {
   it("rejects unknown data", () => {
     const bytes = new TextEncoder().encode("not an image");
     expect(detectImageFormat(bytes)).toBeNull();
+  });
+
+  it("recognizes SVG behind XML declarations and UTF-16 encoding", () => {
+    const xml = "<?xml version=\"1.0\"?><!DOCTYPE svg><svg xmlns=\"http://www.w3.org/2000/svg\"/>";
+    const bytes = new Uint8Array(2 + xml.length * 2); bytes.set([0xff, 0xfe]);
+    for (let index = 0; index < xml.length; index++) bytes[2 + index * 2] = xml.charCodeAt(index);
+    expect(detectUnsupportedImageFormat(bytes)).toBe("svg");
   });
 });

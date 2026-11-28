@@ -112,6 +112,7 @@ export class ImageQueue {
     const [item] = this.items.splice(index, 1);
 
     releaseImagePreview(item.preview);
+    if (item.sanitizeResult?.url) URL.revokeObjectURL(item.sanitizeResult.url);
     item.preview = null;
 
     this.notify();
@@ -120,6 +121,7 @@ export class ImageQueue {
   clear() {
     for (const item of this.items) {
       releaseImagePreview(item.preview);
+      if (item.sanitizeResult?.url) URL.revokeObjectURL(item.sanitizeResult.url);
       item.preview = null;
     }
 

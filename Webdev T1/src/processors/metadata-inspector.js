@@ -1,8 +1,5 @@
 import exifr from "exifr";
-
-const parsers = [
-  ["exif", "EXIF", () => exifr.parse],
-];
+import { detectImageFormat } from "../utils/file-detector.js";
 
 function clean(value) {
   if (value instanceof Date) return value.toISOString();
@@ -18,16 +15,33 @@ function clean(value) {
 
 /** Read metadata from the original File. This function never writes to it. */
 export async function inspectMetadata(file) {
+  const warnings = [];
+  // Read the original bytes once. Passing the buffer works consistently with
+  // browser Blob/File inputs and Node's test File implementation.
+  const input = await file.arrayBuffer();
+  const format = detectImageFormat(input);
+  const parse = async (options, label) => {
+    try {
+      const result = await exifr.parse(input, options);
+      if (result?.errors?.length) warnings.push(...result.errors.map((error) => `${label} metadata warning: ${error.message || String(error)}`));
+      return result;
+    }
+    catch (error) { warnings.push(`${label} metadata could not be read: ${error.message || "parse error"}`); return null; }
+  };
   const [exif, gps, iptc, xmp] = await Promise.all([
-    exifr.parse(file, { tiff: true, exif: true, gps: false, iptc: false, xmp: false, icc: false, thumbnail: false }),
-    exifr.gps(file).catch(() => null),
-    exifr.parse(file, { tiff: false, exif: false, gps: false, iptc: true, xmp: false, icc: false }),
-    exifr.parse(file, { tiff: false, exif: false, gps: false, iptc: false, xmp: true, icc: false }),
+    parse({ tiff: true, exif: true, gps: false, iptc: false, xmp: false, icc: false, ihdr: false, thumbnail: false }, "EXIF"),
+    exifr.gps(input).catch(() => null),
+    parse({ tiff: false, exif: false, gps: false, iptc: true, xmp: false, icc: false, ihdr: false }, "IPTC"),
+    parse({ tiff: false, exif: false, gps: false, iptc: false, xmp: true, icc: false, ihdr: false }, "XMP"),
   ]);
 
   const groups = {};
+  const structuralPngFields = new Set(["ImageWidth", "ImageHeight", "BitDepth", "ColorType", "Compression", "Filter", "Interlace"]);
   for (const [key, label, value] of [["exif", "EXIF", exif], ["gps", "GPS", gps], ["iptc", "IPTC", iptc], ["xmp", "XMP", xmp]]) {
-    if (value && Object.keys(value).length) groups[key] = { label, fields: clean(value) };
+    const fields = clean(value ?? {});
+    delete fields.errors;
+    if (format === "png") for (const field of structuralPngFields) delete fields[field];
+    if (Object.keys(fields).length) groups[key] = { label, fields };
   }
-  return { status: Object.keys(groups).length ? "found" : "none-found", groups, warnings: [] };
+  return { status: warnings.length ? "unverified" : Object.keys(groups).length ? "found" : "none-found", groups, warnings };
 }
