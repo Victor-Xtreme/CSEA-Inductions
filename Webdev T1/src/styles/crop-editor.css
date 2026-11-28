@@ -1,0 +1,46 @@
+.crop-dialog {
+  width: min(900px, calc(100% - 28px));
+  max-width: 900px;
+  border: 1px solid #3f3f46;
+  border-radius: 14px;
+  padding: 20px;
+  color: #f4f4f5;
+  background: #111113;
+}
+
+.crop-dialog::backdrop {
+  background: #000b;
+}
+
+.crop-dialog h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+}
+
+.crop-dialog > p {
+  color: #a1a1aa;
+  font-size: 13px;
+}
+
+.crop-stage {
+  overflow: hidden;
+  min-height: 220px;
+  border-radius: 8px;
+  background: #18181b;
+}
+
+.crop-stage > img {
+  display: none;
+}
+
+.crop-stage cropper-canvas {
+  width: 100%;
+  height: min(60vh, 600px);
+}
+
+.crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 12px;
+}

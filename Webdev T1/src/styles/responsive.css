@@ -1,0 +1,23 @@
+@media (max-width: 500px) {
+  .app-shell {
+    width: min(100% - 28px, 900px);
+  }
+
+  .privacy-label {
+    font-size: 10px;
+  }
+
+  .hero {
+    padding-top: 48px;
+  }
+
+  .options-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+@media (max-width: 600px) {
+  .image-grid {
+    grid-template-columns: 1fr;
+  }
+}

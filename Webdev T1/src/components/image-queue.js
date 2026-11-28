@@ -1,15 +1,7 @@
 
-import {
-  validateImageFile,
-  validateFileCount,
-} from "../utils/file-validator.js";
-
-import {
-  createImagePreview,
-  releaseImagePreview,
-} from "./image-preview.js";
-
-let nextId = 1;
+import { validateImageFile, validateFileCount } from "../utils/file-validator.js";
+import { createImagePreview, releaseImagePreview } from "./image-preview.js";
+import { createImageQueueItem, releaseQueueItem } from "./image-queue-item.js";
 
 export class ImageQueue {
   constructor({ onChange, onReady } = {}) {
@@ -39,18 +31,7 @@ export class ImageQueue {
     }
 
     for (const file of incoming) {
-      const item = {
-        id: nextId++,
-        file,
-        name: file.name,
-        size: file.size,
-        format: null,
-        status: "validating",
-        preview: null,
-        error: null,
-        metadata: null,
-        metadataStatus: "not-inspected",
-      };
+      const item = createImageQueueItem(file);
 
       this.items.push(item);
       this.notify();
@@ -111,18 +92,14 @@ export class ImageQueue {
 
     const [item] = this.items.splice(index, 1);
 
-    releaseImagePreview(item.preview);
-    if (item.sanitizeResult?.url) URL.revokeObjectURL(item.sanitizeResult.url);
-    item.preview = null;
+    releaseQueueItem(item);
 
     this.notify();
   }
 
   clear() {
     for (const item of this.items) {
-      releaseImagePreview(item.preview);
-      if (item.sanitizeResult?.url) URL.revokeObjectURL(item.sanitizeResult.url);
-      item.preview = null;
+      releaseQueueItem(item);
     }
 
     this.items = [];

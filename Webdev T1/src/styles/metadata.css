@@ -1,0 +1,57 @@
+.image-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #27272a;
+}
+
+.metadata-placeholder {
+  color: #71717a;
+  font-size: 10px;
+}
+
+.metadata-report {
+  flex: 1;
+  min-width: 0;
+}
+
+.metadata-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.metadata-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  color: #d4d4d8;
+  font-size: 11px;
+  text-align: left;
+}
+
+.metadata-table caption {
+  padding: 7px 0;
+  color: #f4f4f5;
+  font-weight: 600;
+  text-align: left;
+}
+
+.metadata-table th,
+.metadata-table td {
+  padding: 7px 9px;
+  border: 1px solid #3f3f46;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.metadata-table thead th {
+  background: #27272a;
+}
+
+.metadata-table tbody th {
+  width: 34%;
+  color: #a1a1aa;
+  font-weight: 500;
+}

@@ -1,0 +1,53 @@
+.upload-panel {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #27272a;
+  border-radius: 16px;
+  background: #111113;
+}
+
+.dropzone {
+  padding: 48px 15px;
+  text-align: center;
+  border: 1px dashed #52525b;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dropzone:hover,
+.dropzone.dragging {
+  border-color: #a3e635;
+  background: #a3e6350b;
+}
+
+.upload-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 18px;
+  border-radius: 14px;
+  background: #27272a;
+  color: #a3e635;
+  font-size: 27px;
+}
+
+.dropzone h2 {
+  font: 600 19px "Space Grotesk", sans-serif;
+  margin: 0 0 8px;
+}
+
+.dropzone p {
+  color: #a1a1aa;
+  margin: 0 0 16px;
+}
+
+.dropzone p span {
+  color: #a3e635;
+}
+
+.dropzone small,
+.file-details small {
+  color: #71717a;
+}

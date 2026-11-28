@@ -1,0 +1,111 @@
+.image-card {
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid #27272a;
+  border-radius: 12px;
+  background: #111113;
+}
+
+.image-card-preview {
+  display: grid;
+  place-items: center;
+  height: 180px;
+  overflow: hidden;
+  background: #18181b;
+}
+
+.image-card-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.preview-placeholder {
+  color: #71717a;
+  font-size: 12px;
+}
+
+.image-card-content {
+  padding: 13px;
+}
+
+.image-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.image-card-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.image-status {
+  flex-shrink: 0;
+  border-radius: 20px;
+  padding: 4px 7px;
+  background: #27272a;
+  color: #d4d4d8;
+  font-size: 10px;
+  text-transform: capitalize;
+}
+
+.image-status.ready {
+  background: #365314;
+  color: #d9f99d;
+}
+
+.image-status.error {
+  background: #4c0519;
+  color: #fecdd3;
+}
+
+.image-card-details {
+  margin: 9px 0;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.image-card-error {
+  margin: 10px 0;
+  color: #fda4af;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.crop-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quality-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.quality-control input {
+  width: min(180px, 55vw);
+  accent-color: #a3e635;
+}
+
+.quality-control output {
+  min-width: 3.5em;
+  color: #d4d4d8;
+}
+.remove-file {
+  border: 0;
+  background: transparent;
+  color: #a1a1aa;
+  font-size: 11px;
+}
+
+.remove-file:hover {
+  color: #fb7185;
+}
