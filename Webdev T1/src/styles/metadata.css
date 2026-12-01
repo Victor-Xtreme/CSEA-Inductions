@@ -3,18 +3,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 10px;
-  border-top: 1px solid #27272a;
+  padding-top: 12px;
+  border-top: 1px solid #eee;
 }
 
 .metadata-placeholder {
-  color: #71717a;
-  font-size: 10px;
+  color: #888;
+  font-size: 11px;
 }
 
 .metadata-report {
   flex: 1;
   min-width: 0;
+  font-size: 12px;
+  color: #333;
 }
 
 .metadata-table-wrap {
@@ -26,32 +28,34 @@
   width: 100%;
   border-collapse: collapse;
   margin: 8px 0;
-  color: #d4d4d8;
+  color: #333;
   font-size: 11px;
   text-align: left;
 }
 
 .metadata-table caption {
   padding: 7px 0;
-  color: #f4f4f5;
-  font-weight: 600;
+  color: #383e45;
+  font-weight: 700;
   text-align: left;
 }
 
 .metadata-table th,
 .metadata-table td {
-  padding: 7px 9px;
-  border: 1px solid #3f3f46;
+  padding: 6px 8px;
+  border: 1px solid #ddd;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
 .metadata-table thead th {
-  background: #27272a;
+  background: #f5f5f5;
+  color: #333;
 }
 
 .metadata-table tbody th {
   width: 34%;
-  color: #a1a1aa;
-  font-weight: 500;
+  color: #616161;
+  font-weight: 600;
+  background: #fafafa;
 }

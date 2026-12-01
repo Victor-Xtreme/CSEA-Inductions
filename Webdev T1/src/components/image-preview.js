@@ -28,9 +28,16 @@ export function createImagePreview(file) {
 
     image.onerror = () => {
       URL.revokeObjectURL(url);
-      reject(
-        new Error("The browser could not decode this image.")
-      );
+      const isHeic = file?.name?.toLowerCase().endsWith(".heic") || file?.type?.includes("heic");
+      if (isHeic) {
+        reject(
+          new Error("This browser does not support HEIC image decoding natively (codec missing in your browser/OS). Metadata inspection & sanitization are still supported.")
+        );
+      } else {
+        reject(
+          new Error("The browser could not decode this image.")
+        );
+      }
     };
 
     image.src = url;

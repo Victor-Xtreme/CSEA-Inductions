@@ -3,6 +3,10 @@
     width: min(100% - 28px, 900px);
   }
 
+  .topbar, .workspace, .upload-panel, .dropzone, .brand, .privacy-label, .eyebrow, h1, h1 span, .codec-notice, .tab, .clear-button, .image-card, .image-card:nth-child(even), footer {
+    transform: none;
+  }
+
   .privacy-label {
     font-size: 10px;
   }
@@ -14,6 +18,18 @@
   .options-panel {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  #zip-panel input[type="file"] {
+    font-size: 13px;
+    white-space: normal;
+  }
+
+  #zip-panel input[type="file"]::file-selector-button {
+    display: block;
+    width: 100%;
+    margin: 0 0 8px 0;
+    padding: 8px 10px;
   }
 }
 @media (max-width: 600px) {

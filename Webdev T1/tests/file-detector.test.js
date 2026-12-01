@@ -30,6 +30,13 @@ describe("detectImageFormat", () => {
     expect(detectImageFormat(bytes)).toBe("webp");
   });
 
+  it("detects HEIC", () => {
+    const bytes = new Uint8Array(12);
+    bytes.set(new TextEncoder().encode("ftyp"), 4);
+    bytes.set(new TextEncoder().encode("heic"), 8);
+    expect(detectImageFormat(bytes)).toBe("heic");
+  });
+
   it("rejects unknown data", () => {
     const bytes = new TextEncoder().encode("not an image");
     expect(detectImageFormat(bytes)).toBeNull();

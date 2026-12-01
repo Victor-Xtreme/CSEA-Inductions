@@ -29,6 +29,12 @@ const SIGNATURES = {
       String.fromCharCode(...bytes.slice(8, 12)) === "WEBP"
     );
   },
+
+  heic(bytes) {
+    if (bytes.length < 12 || String.fromCharCode(...bytes.subarray(4, 8)) !== "ftyp") return false;
+    const brands = String.fromCharCode(...bytes.subarray(8, Math.min(bytes.length, 32)));
+    return /heic|heix|hevc|hevx|mif1|msf1/.test(brands);
+  },
 };
 
 function toBytes(input) {
@@ -60,6 +66,7 @@ export function detectImageFormat(input) {
   if (SIGNATURES.png(bytes)) return "png";
   if (SIGNATURES.gif(bytes)) return "gif";
   if (SIGNATURES.webp(bytes)) return "webp";
+  if (SIGNATURES.heic(bytes)) return "heic";
 
   return null;
 }
@@ -78,7 +85,6 @@ export function detectUnsupportedImageFormat(input) {
   if (bytes.length >= 12 && String.fromCharCode(...bytes.subarray(4, 8)) === "ftyp") {
     const brands = String.fromCharCode(...bytes.subarray(8, Math.min(bytes.length, 32)));
     if (/avif|avis/.test(brands)) return "avif";
-    if (/heic|heix|hevc|hevx|mif1|msf1/.test(brands)) return "heic";
   }
   // SVG can be preceded by an XML declaration, comments, or a DOCTYPE. Search
   // the short decoded header for the root tag so such files aren't presented

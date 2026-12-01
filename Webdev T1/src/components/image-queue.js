@@ -52,15 +52,28 @@ export class ImageQueue {
         item.status = "previewing";
         this.notify();
 
-        const preview = await createImagePreview(file);
+        try {
+          const preview = await createImagePreview(file);
 
-        // The image might have been removed while decoding.
-        if (!this.items.includes(item)) {
-          releaseImagePreview(preview);
-          continue;
+          // The image might have been removed while decoding.
+          if (!this.items.includes(item)) {
+            releaseImagePreview(preview);
+            continue;
+          }
+
+          item.preview = preview;
+        } catch (previewError) {
+          if (!this.items.includes(item)) continue;
+          // HEIC and other formats may not be natively decodable by the browser,
+          // but we can still inspect/sanitize them.
+          if (validation.format === "heic") {
+            item.preview = null;
+            item.error = previewError.message;
+          } else {
+            throw previewError;
+          }
         }
 
-        item.preview = preview;
         item.status = "ready";
 
         this.notify();

@@ -3,20 +3,23 @@ export function renderAppShell(app) {
     <main class="app-shell">
       <header class="topbar">
         <div class="brand">
-          <div class="brand-icon">✦</div>
-          <span>CleanFrame</span>
+          <br>
+          <span>we❤️img <small class="brand-sub">(trademark not taken)</small></span>
         </div>
         <span class="privacy-label">
-          ● Processing stays on your device
+          ● 100% Free &amp; Definitely Local Tool
         </span>
       </header>
 
       <section class="hero">
-        <p class="eyebrow">PRIVATE BY DESIGN</p>
-        <h1>Your images.<br><span>Your privacy.</span></h1>
+        <p class="eyebrow">THE DEFINITELY LEGITIMATE IMAGE PRIVACY SUITE</p>
+        <h1>Every tool you need to sanitize images.<br><span>All in one place.</span></h1>
         <p class="subtitle">
-          Remove hidden metadata from your images before sharing them.
-          Everything happens locally in your browser.
+          Strip hidden EXIF, GPS, and intrusive metadata with our tools!
+          Works right in your browser.
+        </p>
+        <p class="codec-notice">
+          ⚠️ <strong>HEIC format notice:</strong> HEIC images are supported for metadata inspection and sanitization. Note that visual in-browser previews for HEIC depend on your browser &amp; operating system having native HEIC decoding codecs (e.g. Safari or OS with HEVC extension).
         </p>
       </section>
 
@@ -35,7 +38,7 @@ export function renderAppShell(app) {
             <input
               id="file-input"
               type="file"
-              accept="image/jpeg,image/png,image/webp,image/gif"
+              accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,.heic,.heif"
               multiple
               hidden
             />
@@ -44,10 +47,10 @@ export function renderAppShell(app) {
               tabindex="0" role="button"
               aria-label="Choose or drop images">
 
-              <div class="upload-icon">↑</div>
-              <h2>Drop your images here</h2>
-              <p>or <span>browse files</span> from your device</p>
-              <small>JPEG, PNG, WebP and GIF · Maximum 50 MB each</small>
+              <div class="upload-icon">📁</div>
+              <h2>Select IMAGE files</h2>
+              <p>or <span>drop images</span> here</p>
+              <small>JPEG, PNG, WebP, GIF &amp; HEIC · Maximum 50 MB each</small>
             </div>
           </div>
 
@@ -85,7 +88,7 @@ export function renderAppShell(app) {
       </section>
 
       <footer>
-        No uploads. No accounts. No tracking.
+        we❤️img (trademark not taken) · Totally not related to iLovePDF · No server uploads · 100% in-browser
       </footer>
     </main>
   `;

@@ -1,53 +1,107 @@
 .upload-panel {
-  margin-top: 18px;
-  padding: 18px;
-  border: 1px solid #27272a;
-  border-radius: 16px;
-  background: #111113;
+  margin-top: 10px;
+  padding: 20px;
+  border: 2px solid #333;
+  border-radius: 10px 3px 12px 5px;
+  background: #fafafa;
+  box-shadow: -4px 5px 0 #ddd, 3px -2px 0 rgba(229,50,45,0.08);
+  transform: rotate(-0.4deg);
 }
 
 .dropzone {
-  padding: 48px 15px;
+  padding: 60px 20px;
   text-align: center;
-  border: 1px dashed #52525b;
-  border-radius: 12px;
+  border: 3px dashed #e5322d;
+  border-radius: 18px 5px 16px 3px;
+  background: #fff;
   cursor: pointer;
   transition: 0.2s;
+  box-shadow: inset 3px 3px 0 #fff4f4, 5px 5px 0 rgba(56,62,69,0.12);
+  transform: rotate(0.3deg);
 }
 
 .dropzone:hover,
 .dropzone.dragging {
-  border-color: #a3e635;
-  background: #a3e6350b;
+  border-color: #c5221f;
+  background: #fff9f9;
+  transform: rotate(-0.2deg) scale(1.01);
+  box-shadow: inset 3px 3px 0 #ffeaea, 6px 7px 0 rgba(229,50,45,0.18);
 }
 
 .upload-icon {
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 18px;
-  border-radius: 14px;
-  background: #27272a;
-  color: #a3e635;
-  font-size: 27px;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 16px;
+  border-radius: 14px 4px 12px 6px;
+  background: #fce8e6;
+  color: #e5322d;
+  font-size: 36px;
+  border: 2px solid #333;
+  box-shadow: 4px 4px 0 #e5322d;
+  transform: rotate(-4deg);
 }
 
 .dropzone h2 {
-  font: 600 19px "Space Grotesk", sans-serif;
+  font: 700 24px "Comic Sans MS", "Chalkboard SE", "Marker Felt", cursive;
+  color: #383e45;
   margin: 0 0 8px;
+  transform: rotate(-0.5deg);
 }
 
 .dropzone p {
-  color: #a1a1aa;
+  color: #616161;
+  font-size: 16px;
   margin: 0 0 16px;
 }
 
 .dropzone p span {
-  color: #a3e635;
+  color: #e5322d;
+  font-weight: 700;
+  text-decoration: underline;
 }
 
 .dropzone small,
 .file-details small {
-  color: #71717a;
+  color: #888;
+  font-size: 13px;
+}
+
+#zip-panel input[type="file"],
+#zip-panel label {
+  display: block;
+  margin: 10px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+#zip-panel input[type="file"] {
+  padding: 10px;
+  border: 2px dashed #999;
+  border-radius: 6px 2px 8px 3px;
+  background: #fff;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+  box-shadow: 2px 3px 0 #eee;
+}
+
+#zip-panel input[type="file"]::file-selector-button {
+  border: 2px solid #333;
+  border-radius: 4px 2px 5px 2px;
+  background: #e5322d;
+  color: #fff;
+  padding: 6px 10px;
+  margin-right: 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#zip-panel input[type="file"]:hover {
+  border-color: #e5322d;
 }
