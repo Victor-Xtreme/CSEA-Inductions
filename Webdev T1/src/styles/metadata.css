@@ -5,6 +5,7 @@
   gap: 8px;
   padding-top: 12px;
   border-top: 1px solid #eee;
+  flex-wrap: wrap;
 }
 
 .metadata-placeholder {
@@ -20,12 +21,15 @@
 }
 
 .metadata-table-wrap {
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .metadata-table {
   width: 100%;
+  min-width: 420px;
   border-collapse: collapse;
   margin: 8px 0;
   color: #333;
@@ -45,7 +49,12 @@
   padding: 6px 8px;
   border: 1px solid #ddd;
   vertical-align: top;
-  overflow-wrap: anywhere;
+  word-break: break-word;
+  overflow-wrap: break-word;
+}
+
+.metadata-table td {
+  min-width: 160px;
 }
 
 .metadata-table thead th {

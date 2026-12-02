@@ -31,6 +31,17 @@
     margin: 0 0 8px 0;
     padding: 8px 10px;
   }
+
+  .image-card-footer > .clear-button,
+  .image-card-footer > .remove-file {
+    order: -1;
+  }
+
+  .image-card-footer > .metadata-report {
+    flex: 1 1 100%;
+    order: 1;
+    width: 100%;
+  }
 }
 @media (max-width: 600px) {
   .image-grid {

@@ -51,7 +51,12 @@ export function createZipEntryResult(entry) {
     removed.textContent = `Removed chunks: ${entry.removed.join(", ")}`;
     section.append(removed);
   }
-  if (entry.metadata) section.append(createTable(entry.metadata));
+  if (entry.metadata) {
+    const wrap = document.createElement("div");
+    wrap.className = "metadata-table-wrap";
+    wrap.append(createTable(entry.metadata));
+    section.append(wrap);
+  }
   for (const warning of entry.warnings ?? []) {
     const warningNode = document.createElement("p");
     warningNode.className = "image-card-error";

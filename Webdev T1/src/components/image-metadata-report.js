@@ -17,6 +17,13 @@ function table(captionText, headings) {
   return node;
 }
 
+function wrapTable(tableNode) {
+  const wrap = document.createElement("div");
+  wrap.className = "metadata-table-wrap";
+  wrap.append(tableNode);
+  return wrap;
+}
+
 function createMetadataGroup(group) {
   const tableNode = table(group.label, ["Field", "Value"]);
   const body = document.createElement("tbody");
@@ -31,7 +38,7 @@ function createMetadataGroup(group) {
     body.append(row);
   }
   tableNode.append(body);
-  return tableNode;
+  return wrapTable(tableNode);
 }
 
 function createComparison(comparison) {
@@ -48,7 +55,7 @@ function createComparison(comparison) {
     body.append(row);
   }
   tableNode.append(body);
-  return tableNode;
+  return wrapTable(tableNode);
 }
 
 export function createImageMetadataReport(item) {
